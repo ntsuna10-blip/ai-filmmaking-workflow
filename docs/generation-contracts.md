@@ -1,0 +1,30 @@
+# 生成契約與模型指引
+
+## 契約最小欄位
+
+| 欄位 | 要記錄什麼 |
+|---|---|
+| `intent / keep / change` | 觀眾要讀到的動作與情緒；哪些像素、聲音和故事狀態要保留 |
+| `mode / lineage / evidence` | 精確 checkpoint、版本、來源、授權；已知的預訓練、微調、蒸餾、偏好調校；證據是官方規格、作者示例或正式採納 |
+| `inputs` | 連線中的原生提示、各參考用途、遮罩語義、時間碼與需保留的音軌 |
+| `dependencies` | 一個必要基底，及匹配的 TE／VAE 等；選配項條件；訓練期的教師或標註工具另列，不預設下載 |
+| `runtime` | 硬體、相容節點和版本、實際計算精度、記憶體、片長／尺寸條件；暫缺用 unknown |
+| `acceptance / cost` | 主觀看片、保留區比對、失敗首現環節、總耗時／付費／重工 |
+
+別把 PTQ、QAT、權重重新封裝、推論核心加速和訓練新能力視為同一件事。不同引擎的同一低位元檔名不證明同一原生核心；相同形狀也不證明 latent、embedding 或遮罩相容。
+
+## 模型依藝術問題選用
+
+- **美術與身份：**[FLUX.3 Klein 官方 Comfy 權重](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)可用作多參考美術精修；依 [BFL 擴詞規格](https://huggingface.co/black-forest-labs/flux-3-image-klein-pup/blob/main/system_prompts.json)選整體結果描述或支援的構圖欄位。精確辨認位置和角色條件；提示改寫器不等於必要文字編碼器。Krea 2 的風格與身份模式分開選；沒有公開訓練資訊的服務只按實測與公開契約描述。
+- **人物與遮擋：**[SCAIL-2](https://github.com/zai-org/SCAIL-2)用真實而符合意圖的動作參考，與身份參考分開；[Comfy 重包](https://huggingface.co/Comfy-Org/SCAIL-2)依實際模板選一個相容權重。DPO、Relight、蒸餾配方不同，不盲疊。用 [SAM3 影片模板](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/utility_video_segment_sam3.json)做物件追蹤時，檢查多物件 ID、前後層及輪廓時序，不把自動 mask 當最終 alpha。
+- **續鏡與原生音畫：**[MiniMax H3](https://github.com/MiniMax-AI/MiniMax-H3)的 FL2VA 和 Ref2VA 是不同輸入契約；CFG 蒸餾不等於少步蒸餾，重打包後仍需核對引擎實際行為。不要假定公開 checkpoint 有完整商用 API 的全部模組。[SANA Video 2.5](https://nvlabs.github.io/Sana/docs/sana_video25/)按正式模式拆畫面、環境音與配樂，匹配 base 或 few-step 的權重和排程；蒸餾教師不是部署先決條件。
+- **局部修復與復原：**[Wan VACE](https://github.com/Wan-Video/Wan2.1)的控制影片、遮罩與參考圖是不同槽。只修有問題的區域，確認來源比例、幀率和音訊未被示例工作流悄悄覆蓋。[SeedVR2](https://iceclear.github.io/projects/seedvr2/)是影片復原，不是動作生成或萬用去閃爍。
+- **聲音與配樂：**[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)原生樂譜與 API 是不同於舊 ACE-Step 的路線；以實際錄音時間核對起音與回應，而非假設樂譜具樣本精度。[LTX-2.5](https://docs.ltx.io/open-source-model/reference/workflow-asset-compatibility)只在確有音訊驅動或控制缺口時使用對應模板，區分 Dev、Distilled、DFR 依賴。
+
+## 工作流來源與可移植性
+
+1. 查 [Comfy 官方技能](https://github.com/Comfy-Org/comfy-cli/tree/main/comfy_cli/skills) 與 [官方模板](https://github.com/Comfy-Org/workflow_templates)，用實際版本和原生 API 讀回有效 graph，區分畫布 JSON 與 API JSON。
+2. 試圖借 [RunningHub 多參考示例](https://www.runninghub.ai/post/2066386680499761154)的遮罩與參考分離方法時，只取所需節點，不能由社群展示宣稱本機資源適配。雲端提交前核對授權、素材能否外傳與實際費用；收據失聯先查歷史，不重送。
+3. 在當前有需求的鏡頭實測，不另開無關作品；有品質或總成本收益才納入索引。發佈前獨立核對實際權重與服務條款，不使用模型家族總標籤做商用判定。
+
+**中性示例：**某角色伸手按住玻璃杯，停半拍才抬頭。保留鏡軸、髮型、前景手指和原始台詞；只修手與杯緣交界。先查原片逐格定位，不重做整個表情。若需要跟蹤，就以握杯動作的短區段做遮罩，逐格保證手在杯緣之前。成功標準不是蒙版漂亮，而是觀眾原速能讀出碰到杯才停、停了才抬頭。
