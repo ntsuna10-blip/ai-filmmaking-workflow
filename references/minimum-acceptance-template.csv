@@ -1,0 +1,15 @@
+metric_id,label,definition,value,evidence,caveat
+assessment_window,評估窗口,同品質門檻及相同交付範圍,,,不得排除失敗案例
+first_pass_acceptance,首次採納率,首次正式送件即採納的不同鏡頭數除以首次正式送件的不同鏡頭數,,,待判分列且不得先移出分母；首候選與多候選首輪分開
+accepted_unique_seconds,新合格唯一秒數,同版時間軸新採納且不重疊的秒數,,,候選及重複區間不計
+elapsed_per_accepted_second,每合格秒所需時間,全窗口經過秒數除以新合格唯一秒數,,,並行不重複加總；分母為零不計
+total_cost_per_accepted_second,每合格秒完整成本,所有候選及重工成本除以新合格唯一秒數,,,缺項只報已知小計；分母為零不計
+cloud_billing,實際點數與費用,實扣與退款分列並註明貨幣,,,
+cloud_tokens,雲端Token,依供應者輸入輸出及快取口徑分列,,,已含在輸入的快取不可重加
+local_tokens,本地Token,本地模型輸入輸出及編碼器分列,,,
+engine_cache,引擎快取,實際階段的命中與未命中,,,
+rework,重工與藝術探索,失敗重試與有意多採分列且均計成本,,,
+human_minutes,主動人工時間,實作與驗收分鐘數並將等待另列,,,
+original_speed_av,原速有聲驗收,同版全速檢視表演音畫及收尾,,,僅解碼不等於採納
+adjacent_edit,前後接剪,同一時間軸核對因果軸線連戲與聲橋,,,
+audience_feedback,真實觀眾回饋,作品版本觀看情境與原話,,,不以模型評分替代
