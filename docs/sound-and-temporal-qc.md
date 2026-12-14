@@ -26,3 +26,13 @@
 ## 公平的藝術對照
 
 只比相同剪輯時段；避免顯示模型、成本、是否為新方案，並對齊播放的聲量／畫幅。分開評故事、人物、接觸連續性、影像穩定與聲音。破壞必要因果的技術缺陷即使總分高也不採納。不把工程測試、代理自評或一次播放成功寫成真實觀眾驗證。
+
+
+## Native joint audiovisual review
+
+For a local-only cut, keep the master read-only. Require a single inference context with interleaved picture and audio on the same presentation clock. Record original and delivered channels, sample rate, actual visual PTS and dropped intervals. Ask for time ranges and visible causes before sharing the synopsis. Verify the first missing reply and the return of the lead in context. No stereo decision survives a mono downmix.
+
+- [OpenBMB streaming](https://github.com/OpenBMB/llama.cpp-omni) uses one-second audio chunks and can stack images. [Paired prefill](https://github.com/OpenBMB/llama.cpp-omni/blob/main/tools/omni/test/single_test_omni.cpp) accepts matching numbered WAV/JPG inputs and supports `--no-tts`. Reject missing visual partners. [Audio decode](https://github.com/OpenBMB/llama.cpp-omni/blob/main/tools/omni/audition.cpp) requests one channel at 16 kHz. High FPS cannot recover the stereo image.
+- [Gemma4 Unified](https://github.com/huggingface/transformers/tree/main/src/transformers/models/gemma4_unified) uses 640-sample audio tokens at 16 kHz by default. A 40 ms token duration gives no measured lip-sync precision. Verify frame coverage after processing and channel binding before claiming temporal or spatial perception.
+
+Keep narrative assistance separate from synchronized acceptance. If effective cadence, stereo binding or continuous perception is unverified, retain the candidate and pursue independent work without regenerating the film.
