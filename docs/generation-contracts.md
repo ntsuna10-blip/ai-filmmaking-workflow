@@ -21,6 +21,16 @@
 - **局部修復與復原：**[Wan VACE](https://github.com/Wan-Video/Wan2.1)的控制影片、遮罩與參考圖是不同槽。只修有問題的區域，確認來源比例、幀率和音訊未被示例工作流悄悄覆蓋。[SeedVR2](https://iceclear.github.io/projects/seedvr2/)是影片復原，不是動作生成或萬用去閃爍。
 - **聲音與配樂：**[ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)原生樂譜與 API 是不同於舊 ACE-Step 的路線；以實際錄音時間核對起音與回應，而非假設樂譜具樣本精度。[LTX-2.5](https://docs.ltx.io/open-source-model/reference/workflow-asset-compatibility)只在確有音訊驅動或控制缺口時使用對應模板，區分 Dev、Distilled、DFR 依賴。
 
+### 按藝術缺口選原生控制
+
+先分清楚哪張核准素材定義身份、哪個條件指定時間、哪段參考負責動作，以及哪個區域可改。能直接用既有綁定做出接觸、鏡頭或聲音，就交付實際可用的圖層；若控制圖只是送進生成模型，它仍只是引導，不能當作結果已經達成。
+
+- **動勢或氣氛不對：**[Tela v0.5.20 的 Dials](https://github.com/sfumato-ai/tela/blob/v0.5.20/docs/cli.md)可調整相容模型對語意的偏向，並非固定角色身份、構圖或關節。Pins 應核對參考順序；`keyframe-until` 指去噪的 sigma 閾值，不是成片時間。
+- **原畫面合格，只缺聲音：**若只是起音時點不對，先剪原分軌。確實缺新聲音時，[Tela v0.5.21 的 `--dub`](https://github.com/sfumato-ai/tela/blob/v0.5.21/docs/cli.md)可保留原視訊位元流或只輸出音訊；仍需推論，也不能修正原嘴型。
+- **真的缺續接表演：**同版 `--extend` 可用多幀與影音錨點；硬、軟條件與取消音訊不是同一契約。剪輯保留已採納原段，只取新段，原速有聲驗證接點。不要把新功能存在當成必須升級，或把候選影像當新的身份母圖。
+
+只引用固定版本的上游實作；不把這些控制寫成本機通過、任何模型皆相容或有保證的加速。
+
 ## 工作流來源與可移植性
 
 1. 查 [Comfy 官方技能](https://github.com/Comfy-Org/comfy-cli/tree/main/comfy_cli/skills) 與 [官方模板](https://github.com/Comfy-Org/workflow_templates)，用實際版本和原生 API 讀回有效 graph，區分畫布 JSON 與 API JSON。
