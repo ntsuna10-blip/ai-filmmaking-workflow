@@ -28,3 +28,12 @@
 ## 早期前製：風格、情緒與模型不要互相綁死
 
 分開決定視覺媒材、敘事類型、此刻情緒與世界規則。這四個欄位可以獨立覆寫，例如同一個世界從粗糙拼貼的喜劇轉為安靜的手繪回憶，不需要換掉人物身份，也不必每種風格另裝一個模型。只要求影像條件變更應變的部分；真正要換的風格從已核可參考和導演選擇取得，不沿用工具預設審美。片頭、動態字卡或固定節拍效果用程序化渲染通常更可控；它們不是角色表演的替代品。
+
+## Blocking and camera continuity
+
+- **先定角色關係，再選機位。** 誰靠近、讓出位置、停下或轉開？觀眾會從哪個動作理解這個選擇？先用既有鏡頭、聲音與紙剪排出因果，只有仍不清楚視線、透視、遮擋或站位才做預演。把一次預演的藝術收益或同等藝術品質下的總成本收益說清楚，不設固定採樣次數。
+- **識別性從核准母圖來。** 只記會改變辨認的輪廓、色彩關係、材質和表情範圍，不猜比例、色碼或移植寫實去瑕疵規則。角色母圖只負責身份，不必與構圖引導同景別、姿勢、畫幅；構圖圖不是新母圖。
+- **世界狀態不等於畫面左右。** 先確定故事當下的角色、道具、地標及實際光源，再對每個機位推導畫面位置與受光側。反打可以讓畫面左右互換而不移動光源；有意改燈或風格化不連續應記成導演選擇。靜態框能查投影與可見性，不能證明視線落點、連續接觸、承重或交接。需要運動時優先保留既有 rig 與動畫。
+- **用真正被消費的條件。** 已選的構圖、控制序列及描述對齊同一場景版本、畫幅、裁切與事件順序；只重做受影響的條件。參照 [原生輸入界線](generation-contracts.md#native-previs-inputs)，以實際送件收據核對。若原切已成立就不用預演；引擎週期瑕疵回根因診斷，不靠改構圖遮掩。
+
+藝術方法經本庫依製片範圍改寫，未收錄第三方技能原文或資產：[Visual Skills 的視覺分析，Serge Shima](https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/image/references/vision-decomposer.md)（[來源署名與 CC BY 4.0](https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/NOTICE)、[授權全文](https://creativecommons.org/licenses/by/4.0/)）；[DirectorSKILL 的調度，wangzhang-wu](https://github.com/wuwangzhang1216/DirectorSKILL/blob/c65ae0d14457053efb1e354c7e7f7e120d97fad1/references/blocking-and-staging.md)（[MIT](https://github.com/wuwangzhang1216/DirectorSKILL/blob/c65ae0d14457053efb1e354c7e7f7e120d97fad1/LICENSE)）。作者的文字評估不是電影採納。

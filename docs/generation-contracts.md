@@ -42,3 +42,11 @@
 預設名不等於實際配置。把名稱展開到 checkpoint、VAE、LoRA、sigma／排程、精度、attention 與參考槽；例如 [同版 AnyFlow Ref2VA preset](https://github.com/sfumato-ai/tela/blob/v0.5.20/native/presets/anyflow2-ref2va.txt)應以該檔為準，不能由標籤推斷底模或是否開啟近似加速。ComfyUI 則沿選中的輸出回溯接線及旁路，不以未生效的 widget 為準。配置已正確就不改、不為驗證再送件。
 
 把請求值、解析值、執行日誌與實際輸出分開記。用 [FFprobe](https://ffmpeg.org/ffprobe.html) 解碼格數和實際 PTS 核對剪輯範圍；若長度有差，先查此路線的時序規則，別只為配合請求欄位就裁掉收勢或重拍。
+
+## Native previs inputs
+
+- **MOSS draft 和 model-facing 不是同一種 JSON。** 只有左上原點 `abs/xyxy` 並附畫幅尺寸的草稿才送 [官方 compiler](https://github.com/OpenMOSS/MOSS-Image/blob/a8b4ca1e2b4b6e863fb9ba054addf084fa5a4484/skills/moss-image-prompt-enhancer/scripts/compile_prompt.py)，輸出中央原點的 `abs_centralized/yxyx`。Frustum 已編譯的輸出不再餵草稿 compiler。使用接收已編譯文字的已核實入口，保留確定性編譯與必要文字編碼，停用會改寫既定構圖的增強器，核對框順序、畫幅和實際條件截斷。
+- **框不等於保身份。** [ComfyUI 官方 MOSS bbox 圖](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_moss_image_t2i_bboxes.json)的配置是框轉成文字條件及空白 latent，沒有模型端的角色身份圖輸入。若需要身份錨定，選真正消費核准參考的圖像編輯／生成路線，不能拿布局 JSON 充當圖像條件。
+- **區分端點、軟引導及專用控制。** H3 FL2VA 用首尾狀態；Ref2VA 的參考影片不保證精確動作、接觸或鏡位。[Tela v0.5.20](https://github.com/sfumato-ai/tela/blob/v0.5.20/docs/cli.md) 的 ControlNet 是另外的模型與控制素材路線；H3 限 INT8/BF16 DiT，並有遮罩、切窗、快取等組合限制，不能直接疊到 INT4/NVFP4。缺有效輸入或覆蓋不足時改現役路徑，不用提示詞假裝已綁條件。
+
+以上是原生介面與官方圖查核，不表示任何新增工作流已在正式作品通過藝術驗收。
