@@ -12,6 +12,14 @@
 
 共同核心只維護電影藝術決策、跨工具方法、生成契約、正式製片證據和可追溯的上游入口。遇到成熟解法直接復用；原工具的缺陷優先回報原專案。[成熟方案復用矩陣](CONTRIBUTING.md#mature-upstream-reuse成熟方案復用矩陣)列出採用方式及不可外推的邊界。
 
+**可直接貼給 AI｜Copy to your AI**
+
+> 請讀這個網址的 README、核心製片手冊、唯一索引，然後只查這次缺口所需的固定來源。確認你有哪些生成、接剪與同步影音觀察能力、素材及授權。先用既有工具；缺什麼就說清楚，不自行安裝、付費或發布，也不宣稱完成未執行的工作。
+
+> Read this repository's README, production runbook and single index. Open only the pinned sources that match this task. Check your tools, assets and permissions first; do not assume that reading a repository enables skills, installs tools, or lets you generate or review a film.
+
+無法讀網址時可請使用者貼少量必要段落，不冒稱讀過最新版。正式工單記目前的知識庫版本；歷史證據保留原始固定版本。權重的授權或版本未核實時，不推定可商用、相容或最新。原創貢獻者各自保留署名與權利。
+
 **給 AI 的單頁入口：[一次交給 AI 的製片手冊](docs/ai-production-runbook.md)。** 從工單到有聲成片、原生控制、驗收與續作，一頁可讀完。按缺口查 [英文 ID 製片索引](references/production-index.tsv)，並用 [可複製的工單](examples/shot-work-order.json) 開始。
 
 - [從劇本到交付](docs/workflow.md)：五階段作法、根因診斷與驗收。
