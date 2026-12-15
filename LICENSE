@@ -1,0 +1,10 @@
+AI Filmmaking Workflow — Content-Specific Licensing
+Copyright (c) 2026 林宏達, for original material he has authority to license.
+
+CC-BY-4.0 applies to original copyrightable documentation, prompts and reference compilations in README.md, docs/, prompts/, references/production-index.tsv and references/minimum-weight-manifest.csv. Only the original selection and arrangement of the indexes is covered, not linked or underlying material. See LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
+
+MIT applies to the original examples/shot-work-order.json and references/minimum-acceptance-template.csv, and to clearly identifiable original executable examples authored for and included in these documents. A quotation, external command example, unmarked snippet of uncertain origin, dependency or adaptation is not re-licensed merely because it appears inside Markdown. See LICENSES/MIT.txt.
+
+Third-party materials retain their own rights and applicable terms. No repository license covers third-party text, code, adapted components, weights, datasets, services, assets, logos or trademarks. Consult NOTICE and the source-level references. Where rights are uncertain, no permission is asserted by this repository.
+
+Using these methods, prompts or templates does not by itself impose this repository's licenses on independently created films, images or audio. Rights in such outputs depend on applicable law, incorporated materials, and the specific models and services used. No endorsement or ownership of an external resource is implied.

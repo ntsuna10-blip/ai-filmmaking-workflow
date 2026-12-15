@@ -1,0 +1,98 @@
+# NOTICE — AI Filmmaking Workflow
+
+原創內容署名／Original attribution: **林宏達**。原創內容的授權範圍請見 [LICENSE](LICENSE)。
+
+## 可追溯改作與明確致謝
+
+- **Visual Skills，© 2026 Serge Shima**：在 [導演與連續性](docs/directing-and-continuity.md) 改寫視覺分析方法並放入製片語境；不是原技能包的散布。來源 [固定版 NOTICE](https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/NOTICE)、[本庫保留的完整上游 NOTICE](LICENSES/Visual-Skills-NOTICE.txt)、[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。亦致謝上游 NOTICE 所列的 agentara 與 Julien Thibeaut；其各自權利不變。
+- **DirectorSKILL，© 2026 wangzhang-wu**：在同一文件引用並改寫調度與站位觀點。保留 [固定版上游 MIT](https://github.com/wuwangzhang1216/DirectorSKILL/blob/c65ae0d14457053efb1e354c7e7f7e120d97fad1/LICENSE) 與[完整著作權／授權聲明](LICENSES/DirectorSKILL-MIT.txt)；此聲明不是替其他內容重新授權。
+- **FinOps Foundation，FinOps Framework**：在 [製片可靠性](docs/production-reliability.md) 將 [Budgeting](https://www.finops.org/framework/capabilities/budgeting/) 與 [Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/) 的部分觀念改寫為製片預算與合格成片成本；來源 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。另致謝 Causeway Pictures 的公開製片對帳示例；僅引用其方法。
+- **Tim J. Smith／電影連續性的注意力理論**：文中引用研究，用於觀眾注意力與接剪的說明；引用不等於取得論文正文或圖表的重製權。
+- **社群與官方技術來源**：感謝下列連結所指作品的作者、研究者與維護者。除明示改作外，標記的是研究、方法、規格或案例參考，不是軟體或模型重新散布。若連結未鎖定版本、權利未核實，請回到來源核對，不從本庫推定授權。
+- **模型與元件**：逐項來源、版本及授權資訊見 [權重參考表](references/minimum-weight-manifest.csv)；不同權重、推論程式、LoRA、VAE、素材與生成作品可能適用不同條款。空白／未核實不是授權，雜湊不是權利證明。索引定位見 [製片索引](references/production-index.tsv)。
+
+## 逐檔來源標記
+
+以下保留公開原文所列可追溯來源及其用途標籤；標籤由原有引用帶出。原文件內的來源與版本註記保持不變。
+
+### [docs/ai-production-runbook.md](docs/ai-production-runbook.md)
+
+- [Tela v0.5.20 原生參數與例子](https://github.com/sfumato-ai/tela/blob/v0.5.20/docs/cli.md)
+- [ffprobe](https://ffmpeg.org/ffprobe.html)
+- [FFmpeg](https://ffmpeg.org/ffmpeg.html)
+
+### [docs/artistic-research-in-practice.md](docs/artistic-research-in-practice.md)
+
+- [電影連續性的注意理論](https://ualresearchonline.arts.ac.uk/id/eprint/21187/)
+- [MiniMax 官方提示技能](https://github.com/MiniMax-AI/MiniMax-H3/tree/main/skills/h3-prompt-writing)
+- [H3 Storyboard 的作者對照](https://github.com/phileiny/h3-storyboard-skill/blob/ce732bae6e05d2e4c4943e3e1fda2d515f9a2ff3/skills/h3-storyboard/SOURCES.md)
+- [Tudou Single H3](https://github.com/AICoderTudou/tudou-single-h3/tree/629cb03d31c3de030fa42349afd15fcc6aa9beeb)
+- [H3 Skills Local](https://github.com/swan7-py/MiniMax-H3-Skills-Local/tree/a6a104748c05d753f0df724fca1dcef73d42edb2)
+- [Voyager](https://github.com/MineDojo/Voyager)
+- [AlphaEvolve](https://arxiv.org/abs/2506.13131)
+- [ASPIRE](https://research.nvidia.com/labs/gear/aspire/)
+- [Frustum Studio v0.1.5](https://github.com/314274162/FrustumStudio/releases/tag/v0.1.5)
+- [原生手冊](https://github.com/314274162/FrustumStudio/blob/v0.1.5/AI_GUIDE.md)
+
+### [docs/directing-and-continuity.md](docs/directing-and-continuity.md)
+
+- [電影連續性的注意力理論](https://ualresearchonline.arts.ac.uk/id/eprint/21187/)
+- [Visual Skills 的視覺分析，Serge Shima](https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/image/references/vision-decomposer.md)
+- [來源署名與 CC BY 4.0](https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/NOTICE)
+- [授權全文](https://creativecommons.org/licenses/by/4.0/)
+- [DirectorSKILL 的調度，wangzhang-wu](https://github.com/wuwangzhang1216/DirectorSKILL/blob/c65ae0d14457053efb1e354c7e7f7e120d97fad1/references/blocking-and-staging.md)
+- [MIT](https://github.com/wuwangzhang1216/DirectorSKILL/blob/c65ae0d14457053efb1e354c7e7f7e120d97fad1/LICENSE)
+
+### [docs/generation-contracts.md](docs/generation-contracts.md)
+
+- [FLUX.3 Klein 官方 Comfy 權重](https://huggingface.co/black-forest-labs/flux-3-image-klein-comfy)
+- [BFL 擴詞規格](https://huggingface.co/black-forest-labs/flux-3-image-klein-pup/blob/main/system_prompts.json)
+- [SCAIL-2](https://github.com/zai-org/SCAIL-2)
+- [Comfy 重包](https://huggingface.co/Comfy-Org/SCAIL-2)
+- [SAM3 影片模板](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/utility_video_segment_sam3.json)
+- [MiniMax H3](https://github.com/MiniMax-AI/MiniMax-H3)
+- [SANA Video 2.5](https://nvlabs.github.io/Sana/docs/sana_video25/)
+- [Wan VACE](https://github.com/Wan-Video/Wan2.1)
+- [SeedVR2](https://iceclear.github.io/projects/seedvr2/)
+- [ACE Music V1 Flash](https://github.com/ACE-Music/ACE-Music-V1-Flash)
+- [LTX-2.5](https://docs.ltx.io/open-source-model/reference/workflow-asset-compatibility)
+- [Comfy 官方技能](https://github.com/Comfy-Org/comfy-cli/tree/main/comfy_cli/skills)
+- [官方模板](https://github.com/Comfy-Org/workflow_templates)
+- [RunningHub 多參考示例](https://www.runninghub.ai/post/2066386680499761154)
+- [Tela v0.5.20 的 storyboard 解析](https://github.com/sfumato-ai/tela/blob/v0.5.20/native/apps/tela/render.cpp#L2184-L2208)
+- [同版 AnyFlow Ref2VA preset](https://github.com/sfumato-ai/tela/blob/v0.5.20/native/presets/anyflow2-ref2va.txt)
+- [FFprobe](https://ffmpeg.org/ffprobe.html)
+- [官方 compiler](https://github.com/OpenMOSS/MOSS-Image/blob/a8b4ca1e2b4b6e863fb9ba054addf084fa5a4484/skills/moss-image-prompt-enhancer/scripts/compile_prompt.py)
+- [ComfyUI 官方 MOSS bbox 圖](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/image_moss_image_t2i_bboxes.json)
+- [Tela v0.5.20](https://github.com/sfumato-ai/tela/blob/v0.5.20/docs/cli.md)
+
+### [docs/h3-ref2va-periodic-grid.md](docs/h3-ref2va-periodic-grid.md)
+
+- [Tela v0.5.20](https://github.com/sfumato-ai/tela/releases/tag/v0.5.20)
+- [MiniMax Ref2VA VAE 設定](https://github.com/MiniMax-AI/MiniMax-H3/blob/main/Ref2VA/video_vae/config.json)
+- [ComfyUI #15416](https://github.com/Comfy-Org/ComfyUI/issues/15416)
+
+### [docs/production-reliability.md](docs/production-reliability.md)
+
+- [FinOps Foundation：Budgeting](https://www.finops.org/framework/capabilities/budgeting/)
+- [Unit Economics](https://www.finops.org/framework/capabilities/unit-economics/)
+- [Causeway Pictures 的製片成本對帳示例](https://www.causewaypictures.com/post/film-budget-cost-tracking-committed-actual)
+- [ASPIRE](https://research.nvidia.com/labs/gear/aspire/)
+- [SayCan](https://say-can.github.io/)
+
+### [docs/shot-acceptance-and-bottlenecks.md](docs/shot-acceptance-and-bottlenecks.md)
+
+- [Tela v0.5.20 的 Comfy 影片包裝](https://github.com/sfumato-ai/tela/blob/v0.5.20/comfyui/tela_nodes.py)
+- [ComfyUI v0.26.0 的 SCAIL 條件實作](https://github.com/Comfy-Org/ComfyUI/blob/v0.26.0/comfy_extras/nodes_scail.py)
+- [ComfyUI v0.47.0 的 Wan VACE 節點](https://github.com/Comfy-Org/ComfyUI/blob/v0.47.0/comfy_extras/nodes_wan.py)
+- [官方 inpainting 工作流](https://github.com/Comfy-Org/workflow_templates/blob/main/templates/video_wan_vace_inpainting.json)
+- [FFprobe／FFmpeg](https://ffmpeg.org/ffmpeg-filters.html)
+
+### [docs/sound-and-temporal-qc.md](docs/sound-and-temporal-qc.md)
+
+- [FFmpeg 濾鏡文件](https://ffmpeg.org/ffmpeg-filters.html)
+- [OpenColorIO](https://opencolorio.readthedocs.io/en/latest/guides/using_ocio/using_ocio.html)
+- [OpenBMB streaming](https://github.com/OpenBMB/llama.cpp-omni)
+- [Paired prefill](https://github.com/OpenBMB/llama.cpp-omni/blob/main/tools/omni/test/single_test_omni.cpp)
+- [Audio decode](https://github.com/OpenBMB/llama.cpp-omni/blob/main/tools/omni/audition.cpp)
+- [Gemma4 Unified](https://github.com/huggingface/transformers/tree/main/src/transformers/models/gemma4_unified)
