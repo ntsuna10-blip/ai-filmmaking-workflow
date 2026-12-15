@@ -2,6 +2,16 @@
 
 這是一套從藝術意圖出發的 AI 電影工作方法，不是新框架、模型排名或全量安裝清單。先確定觀眾要感受到什麼，再選能留下必要視聽證據的鏡頭與工具。
 
+**From one link｜從一個網址開始**
+
+- **創作者／Creators：**打開[核心製片手冊](docs/ai-production-runbook.md)，用手邊的故事、素材與工具開始；不用下載全部檔案或安裝本庫的框架。歡迎用自己的語言、文化和藝術風格創作。
+- **AI／Assistants：**讀完同一份手冊；只按當前缺口打開[唯一製片索引](references/production-index.tsv)對應的固定來源。先確認你真的有可用工具、素材及授權；沒有生成或影音感知能力時，就交可執行的導演方案並說明缺口，不宣稱已生成或看過影片。不下載無關權重、不綁定 NOMI、作業系統、供應商或 GPU。
+- **回饋上游／Contribute：**用 [Issues](https://github.com/ntsuna10-blip/ai-filmmaking-workflow/issues/new/choose) 回報實際痛點或已驗證解法，不必會寫程式。詳見[貢獻指南](CONTRIBUTING.md)、[治理](GOVERNANCE.md)與[行為規範](CODE_OF_CONDUCT.md)。
+
+發起人與首任維護者／Founder and initial lead maintainer：**林宏達**。共同的標準是證據、權利與可回退性，不限制導演風格。成片應讓觀眾願意看完、在乎角色、被故事打動。
+
+共同核心只維護電影藝術決策、跨工具方法、生成契約、正式製片證據和可追溯的上游入口。遇到成熟解法直接復用；原工具的缺陷優先回報原專案。[成熟方案復用矩陣](CONTRIBUTING.md#mature-upstream-reuse成熟方案復用矩陣)列出採用方式及不可外推的邊界。
+
 **給 AI 的單頁入口：[一次交給 AI 的製片手冊](docs/ai-production-runbook.md)。** 從工單到有聲成片、原生控制、驗收與續作，一頁可讀完。按缺口查 [英文 ID 製片索引](references/production-index.tsv)，並用 [可複製的工單](examples/shot-work-order.json) 開始。
 
 - [從劇本到交付](docs/workflow.md)：五階段作法、根因診斷與驗收。

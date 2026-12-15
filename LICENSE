@@ -1,9 +1,11 @@
 AI Filmmaking Workflow — Content-Specific Licensing
 Copyright (c) 2026 林宏達, for original material he has authority to license.
 
-CC-BY-4.0 applies to original copyrightable documentation, prompts and reference compilations in README.md, docs/, prompts/, references/production-index.tsv and references/minimum-weight-manifest.csv. Only the original selection and arrangement of the indexes is covered, not linked or underlying material. See LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
+CC-BY-4.0 applies to original copyrightable documentation, prompts and reference compilations in README.md, docs/, prompts/, references/production-index.tsv and references/minimum-weight-manifest.csv. Original material in CONTRIBUTING.md, GOVERNANCE.md, CODE_OF_CONDUCT.md and the repository issue and pull-request templates is also CC-BY-4.0. Only the original selection and arrangement of the indexes is covered, not linked or underlying material. See LICENSES/CC-BY-4.0.txt and https://creativecommons.org/licenses/by/4.0/.
 
 MIT applies to the original examples/shot-work-order.json and references/minimum-acceptance-template.csv, and to clearly identifiable original executable examples authored for and included in these documents. A quotation, external command example, unmarked snippet of uncertain origin, dependency or adaptation is not re-licensed merely because it appears inside Markdown. See LICENSES/MIT.txt.
+
+Contributors retain their copyright. These licenses apply only to material the applicable contributor has authority to license and submits under these terms; no copyright assignment is required. Individual credit and upstream notices must be retained as required. See CONTRIBUTING.md for the contribution and certification process.
 
 Third-party materials retain their own rights and applicable terms. No repository license covers third-party text, code, adapted components, weights, datasets, services, assets, logos or trademarks. Consult NOTICE and the source-level references. Where rights are uncertain, no permission is asserted by this repository.
 
