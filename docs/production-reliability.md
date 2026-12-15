@@ -45,6 +45,12 @@ DiT 階段計時可能包含運算、傳輸與等待。沿下一筆原本就必�
 
 快取要辨識命中的是什麼。[Basalt v0.7.3 文件](https://github.com/jesdga95/basalt/blob/v0.7.3/docs/running.md) 的完成行 hit 表示專家權重快取，不是已重用提示前綴。檢查既有工作下實際復用／新算的數量與總時間；不能用「目錄已存在」、設定已開或版本發布來宣稱節省。
 
+#### 容量不等於顯存頻寬
+
+分開記實體顯存、主機 RAM、唯讀權重存放、模型分散運算與外部記憶體。額外容量若只讓模型「載得進去」，不一定讓鏡頭更快。以每組權重實際到達、下一段運算開始與 GPU 暴露等待判斷；若搬運已被前段運算遮住，增加預讀不省時間，還可能擠掉常駐權重。DiT 權重、活躍 KV、停放狀態與 VAE 工作集要分開評估，優先用既有引擎的駐留與預讀。
+
+[Cinderella-Man／VRAMShare 的作者測試](https://github.com/Cinderella-Man/vramshare/blob/9d7999715c2672b65571a2af1b3d181d58d79440/docs/results/amd.md)需區分「第二張 GPU 也做運算」和「同樣運算只換傳輸路徑」，不能將原型的結果當成 Windows 單卡擴容證據。[NVIDIA CUDA 13.5](https://docs.nvidia.com/cuda/archive/13.5.0/cuda-driver-api/cuda_driver_api/group__CUDA__TYPES.html)明示其中一項 I/O 記憶體註冊旗標在 Windows 不生效；[Innodisk CXL 擴充卡](https://www.innodisk.com/en/products/dram-modules/cxl/cxl-add-in-card)是產品例，不代表消費級工作站或現役生成引擎可當原生 VRAM 使用。除非有相符相容性與成片實證，外部記憶體仍列研究，不作部署依賴。
+
 ## 藝術價值優先的預算治理
 
 - **硬性授權不是估算。** 逐池確認帳號、用途、期間、單位、餘額與硬上限 H。新增付費前，以可靠的本次費用上界檢查 `A + K + 本次上界 ≤ H`，每個適用的邊界都要成立。價格不明、無可執行上界或超出授權，只暫停該支出；保留最佳方案及所需差額，繼續不相依的授權工作。服務提醒、帳戶總餘額及取消請求不等於硬性攔截或退款已入帳。
