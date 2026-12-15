@@ -8,6 +8,8 @@
 - [聲音、時間軸與時序畫質](docs/sound-and-temporal-qc.md)：原聲、時間映射、閃爍與主觀驗收。
 - [正式製片與可續接](docs/production-reliability.md)：原生執行回執、單一寫入者、以合格成片算成本。
 - [生成條件、缺陷定位與驗收口徑](docs/shot-acceptance-and-bottlenecks.md)：有效分支檢查、保留原展演及空白驗收表。
+- [H3 Ref2VA 週期性網紋修復](docs/h3-ref2va-periodic-grid.md)：匿名化實測、適用邊界與診斷順序。
+- [藝術研究如何投入正式製片](docs/artistic-research-in-practice.md)：表演、觀眾、社群取用與持續工作。
 - [可重用提示詞](prompts/director-toolkit.md)：導演、選型、生成、修復、驗收與交接。
 - [公開權重參考表](references/minimum-weight-manifest.csv)：供對照工作流，不是安裝指令或本機盤點。空白欄表示未取得或不適用；`main` 不是不可變版本。Checkpoint 檔案大小不等於顯存佔用。
 
