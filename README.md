@@ -2,6 +2,8 @@
 
 這是一套從藝術意圖出發的 AI 電影工作方法，不是新框架、模型排名或全量安裝清單。先確定觀眾要感受到什麼，再選能留下必要視聽證據的鏡頭與工具。
 
+**給 AI 的單頁入口：[一次交給 AI 的製片手冊](docs/ai-production-runbook.md)。** 從工單到有聲成片、原生控制、驗收與續作，一頁可讀完。按缺口查 [英文 ID 製片索引](references/production-index.tsv)，並用 [可複製的工單](examples/shot-work-order.json) 開始。
+
 - [從劇本到交付](docs/workflow.md)：五階段作法、根因診斷與驗收。
 - [生成契約與模型指引](docs/generation-contracts.md)：輸入、權重、原生條件、相容性與一個完整例子。
 - [導演語言與跨鏡連續性](docs/directing-and-continuity.md)：卡片、前後狀態、連續運鏡與接剪取巧。

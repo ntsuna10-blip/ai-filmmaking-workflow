@@ -1,0 +1,22 @@
+id	phase	trigger	decision	public_path	locator	evidence_status
+PREFLIGHT_SCRIPT	I	story hard to follow; missing choice	Write stimulus, changed understanding, choice, consequence; paper cut first.	docs/ai-production-runbook.md	Phase I	production_method
+DIRECTING_AND_CONTINUITY	I	acting; screen direction; unclear eyeline	Preserve character motive and readable shot-to-shot cause.	docs/directing-and-continuity.md	Director and cross-shot continuity	production_method
+ARTISTIC_COMPUTE_DECISION	I	unclear marginal artistic benefit	Try sound, reaction or local edit before expensive new generation.	docs/artistic-research-in-practice.md	Artistic levers and cost	production_method
+APPROVED_ART_DIRECTION	I	look or identity drift	Use approved character/scene/reference assets; do not replace the master.	docs/directing-and-continuity.md	Approved assets	production_method
+CINEMATIC_PREVIS_SPATIAL_BLOCKING	I	axis; camera; occlusion; contact	Use existing scene and sketch only if the cut cannot resolve spatial meaning.	docs/ai-production-runbook.md	Phase I: spatial decision	production_method
+CONDITION_BINDING_PREFLIGHT	II	new take; reference or audio condition	Record actual resolved graph and mode; do not infer binding from a filename.	docs/shot-acceptance-and-bottlenecks.md	Effective inputs	production_method
+NATIVE_GENERATION_CONTRACT	II	model or mode selection	Match official native reference inputs, limits, weights and workflow.	docs/generation-contracts.md	Minimum contract	production_method
+MINIMUM_WEIGHT_MANIFEST	II	missing checkpoint or adapter	Compare versions and shared dependencies; check license before use.	references/minimum-weight-manifest.csv	Public upstream inputs; not installation status	source_only
+CONTACT_RELEASE_BASS	II	touch, release or sound onset is unclear	Require visible contact sequence and sound attack at the causal release beat.	docs/sound-and-temporal-qc.md	Sound and time mapping	production_method
+PERFORMANCE_TO_EDIT	II	pretty shot but no dramatic beat	Decide whether acting, control or edit is missing; preserve usable performance.	docs/shot-acceptance-and-bottlenecks.md	Performance and acceptance	production_method
+PRESERVE_PERFORMANCE_RETAKE	II	second pass; refine or repair	Keep parent; compare same normal-speed section; revert if performance changes.	docs/shot-acceptance-and-bottlenecks.md	Retaining a passing performance	production_method
+H3_PERIODIC_GRID	II	coherent dots or checkerboard	Compare matching stages; CFG 1.0 fix only for the demonstrated configuration.	docs/h3-ref2va-periodic-grid.md	Exact case, conditions, and outcome	technical_reproduced
+SOUND_AND_EDIT_MEANING	III	earlier cue; Foley; score; trapped edit	Preserve stems and timestamps; correct only the causal track if picture is sound.	docs/sound-and-temporal-qc.md	Source and track mapping	production_method
+TEMPORAL_PICTURE_QC	III	flicker, black bands, noise, jitter	Compare same frames and ROI across source, decode and output.	docs/sound-and-temporal-qc.md	Temporal defects	production_method
+LOCAL_AV_SIGN_OFF	IV	export, candidate, or adoption	Verify file/streams plus actual original-speed sound and image; separate audience data.	docs/ai-production-runbook.md	Phase IV	production_method
+REVIEW_VERSION_STATUS	IV	newest filename; missing receipt or hash	Find exact asset and parent; distinguish ready, reviewed, and adopted.	examples/shot-work-order.json	review, takes and revision	production_method
+DISPATCH_AND_RESUME	IV	unknown queue; recovering or changing agent	Check original receipt and single writer before any retry; verify GPU admission.	docs/production-reliability.md	Production entry and continuation	production_method
+RESOURCE_AND_BUDGET_GUARD	IV	GPU conflict, unknown price or missing limit	Read actual resource use and authorized spend; stop that action on unknown.	docs/production-reliability.md	Resource costs and native execution	production_method
+ACCEPTED_SHOT_TOTAL_COST	V	compare tool, precision, or elapsed time	Compare accepted seconds and count rework, post and waits; unknown stays unknown.	docs/ai-production-runbook.md	Phase V	production_method
+PRODUCTION_LEARNING_DELTA	V	same defect returns; evidence changed	Write one replacement or update for the relevant skill with success boundaries.	docs/artistic-research-in-practice.md	Learning in production	production_method
+DIRECTOR_PROMPTS	V	need a role or handoff prompt	Choose one prompt from the public toolkit, never inject the entire set by default.	prompts/director-toolkit.md	Relevant prompt only	production_method

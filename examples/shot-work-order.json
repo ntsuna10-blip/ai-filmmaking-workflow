@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "example_is_synthetic": true,
+  "work_order_id": "DEMO-S001",
+  "phase": "I",
+  "status": "planned",
+  "owner_role": "single assigned writer",
+  "revision": {
+    "parent_candidate_id": null,
+    "parent_sha256": null,
+    "next_action": "Paper-cut the interruption and decision from owned sources; resolve approved references before any submission."
+  },
+  "intent": {
+    "scene": "A player hears a call that breaks the rhythm.",
+    "audience_should_understand": "The player chooses to stop and listen.",
+    "indispensable_performance": "Gaze arrives before body stops; the choice changes the next action.",
+    "must_preserve": [
+      "approved identity",
+      "screen direction",
+      "cue before reaction",
+      "parent media"
+    ]
+  },
+  "assets": [
+    {
+      "asset_id": "OWNED_CHARACTER_MASTER",
+      "role": "identity",
+      "file": null,
+      "sha256": null,
+      "status": "unresolved"
+    },
+    {
+      "asset_id": "OWNED_CUE",
+      "role": "original audio cue",
+      "file": null,
+      "sha256": null,
+      "status": "unresolved"
+    }
+  ],
+  "timeline": {
+    "fps": "24/1",
+    "source_ranges": [],
+    "audio_mapping": [],
+    "preceding_cue": null,
+    "following_shot": null
+  },
+  "preflight": {
+    "engine": null,
+    "engine_version": null,
+    "model": null,
+    "weights_and_adapters": [],
+    "native_mode": null,
+    "reference_slots": [],
+    "effective_seed": null,
+    "width": null,
+    "height": null,
+    "requested_frames": null,
+    "effective_frames": null,
+    "resource_admission": "unknown",
+    "paid_actions_authorized": false,
+    "estimated_cost": null
+  },
+  "request": {
+    "id": null,
+    "state": "not_submitted",
+    "candidate_output": null
+  },
+  "takes": [],
+  "review": {
+    "exact_candidate_sha256": null,
+    "technical": null,
+    "original_speed_synchronized_av": null,
+    "artistic_adoption": null,
+    "audience_feedback": null
+  },
+  "cost": {
+    "qualified_seconds": null,
+    "wall_seconds": null,
+    "cloud_tokens": null,
+    "credits": null,
+    "energy": null,
+    "human_minutes": null,
+    "rework_seconds": null
+  },
+  "learning": {
+    "problem": null,
+    "root_cause": null,
+    "effective_method": null,
+    "conditions": null,
+    "index_id": null,
+    "evidence": null,
+    "invalidation": null
+  }
+}
