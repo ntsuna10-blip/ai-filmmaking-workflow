@@ -39,6 +39,41 @@ assert scalar_gaps({"--effect": "off", "--offset": 0, "--pins": ""},
 
 **有限技術觀察。** Windows 本機的離線預檢曾漏傳明示值。修正後，一組輸入的八項指定值都能逐一對上，仍有五項未知。另以 NTFS 上的短字串檔完成兩項檔案檢查，涵蓋同名拒寫、模擬收據改名失敗後清理、拒絕撤回已採納或越界的檔案，以及隔離撤回時保留父版。未驗證突發中斷復原、引擎實際相容性或成片效果。
 
+**中斷後先找漏件。** 逐項核對清單，會漏掉本來就沒列入的檔案。由剪輯端獨立指定必要的檔名與角色，另從隔離目錄列出實際成員，排除封裝清單本身。比對這兩者和清單，包含這次輸出自己持有的局部編碼檔。不要用清單提供的任意路徑開檔。
+
+下列原創 Python 範例（MIT）沿用唯讀診斷的成員檢查。解析清單時須先拒絕重複鍵。範例只比對名稱和角色，不檢查內容或授權。
+
+```python
+def exact_members(actual, manifest, required):
+    """Match observed leaf names and declared roles without opening payloads."""
+    names = list(actual)
+    pairs = list(required)
+    if not pairs or not isinstance(manifest, dict):
+        return False
+    if len(names) != len(pairs) or len(manifest) != len(pairs):
+        return False
+    if any(not isinstance(n, str) or not n or n in (".", "..")
+           or n.endswith((" ", ".")) or any(c in n for c in ("/", "\\", ":", "\0"))
+           for n in names):
+        return False
+    if len({n.casefold() for n in names}) != len(names):
+        return False
+    expected = dict(pairs)
+    return (set(names) == set(manifest) == set(expected)
+            and all(isinstance(meta, dict) and meta.get("role") == expected[n]
+                    for n, meta in manifest.items()))
+
+required = [("take.bin", "candidate"), ("record.txt", "receipt")]
+manifest = {"take.bin": {"role": "candidate"}, "record.txt": {"role": "receipt"}}
+assert exact_members(manifest.keys(), manifest, required)
+partial = {"record.txt": manifest["record.txt"]}
+assert not exact_members(partial.keys(), partial, required)
+```
+
+即使名稱、角色、收據雜湊都吻合，也只能說紀錄相符。媒體內容、目前的採納決策權與交易是否完成仍須分開判斷。若無法在同一寫入鎖內向可信來源確認目前版次與處分權，就只列出暫存、孤立檔或撤回中斷的狀態。外部聲明、時間戳和命令列旗標都不能授權移動檔案。
+
+**補充觀察。** 另兩項無媒體 NTFS 契約使用短字串檔，完成同卷整包改名、辨認未發布暫存，以及模擬撤回中斷後的處理。移動僅在隔離契約內執行。正式診斷入口在隔離目錄缺席時回報未知，不建立目錄，並拒絕寫入旗標。未測真實斷電或對正式媒體執行恢復。
+
 ## 確定任務走工具，藝術決定留給導演
 
 決定性工作優先讓現有工具做：版本比對、時間碼、遮罩格式、容器、雜湊、資源或日志。高能力模型用在角色動機、表演、跨感官理解和原因仍不明的問題。只有分支真的獨立，且能省重工或提高藝術品質，才委派其他代理；共享一份現況與原證據，不反覆轉述。保留實際的多模態審片，不能拿節省 token 替代它。
