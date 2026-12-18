@@ -23,6 +23,67 @@
 
 用 [FFmpeg 濾鏡文件](https://ffmpeg.org/ffmpeg-filters.html)選合適的客觀探針，例如畫格黑度、裁切與局部訊號統計；先存候選時間區間，再由看片定位。若真的是色彩空間或轉換不一致，採可重複的 [OpenColorIO](https://opencolorio.readthedocs.io/en/latest/guides/using_ocio/using_ocio.html) 或既有調色流程，勿把生成式參考調色當成同一件事。
 
+## 以原聲定位畫面接觸
+
+碰撞聽起來早了一拍時，先標出**接觸開始**，別把按到底或收手當成同一瞬間。若原聲已成立，保留混音。用同源分軌的短聲紋在混音和交付聲軌的相近區間做互相關，將聲紋內的起音位置加回匹配起點。重複聲響有多個合理峰值、兩處定位不一致或時間原點不明時，先回原分軌與剪輯表，暫不移動表演。
+
+聲音響起時正在顯示的畫格，和最接近目標時刻的畫格可能不同。先定下畫面預計比聲音早或晚多少。只動有問題的接觸段，讓前後姿態、停頓和後續反應留在原位。保留父版。接回原音時比對音訊封包的內容與時間，確認畫面 PTS 連續、局部編碼區間外的畫面封包未變，再原速有聲看接點。若改動破壞動作，退回父版。
+
+**可執行範例**（原創 Python，沿用本庫 [MIT](../LICENSES/MIT.txt)）。傳入同一鏡內連續、按呈現順序排列的實際 PTS，包含已標記的接觸格，並包住起音和目標。以秒為單位填入每個 PTS 刻度的長度 `tick` 與音訊樣本零所在的剪輯時間 `audio_zero`。樣本均按單聲道的位置計數，立體聲也不用乘二。`intended_samples` 為刻意保留的聲畫間隔，正值表示畫面較晚。等距時保留兩格供選擇。函式只量差值，不會移動素材。
+
+```python
+# SPDX-License-Identifier: MIT
+from fractions import Fraction
+
+
+def contact_timing(cue, rate, tick, pts, contact, *, intended_samples, audio_zero=0):
+    """Compare a marked picture contact with a sound cue. No media changes.
+
+    pts: consecutive presentation timestamps from a single shot, in display order.
+    tick: seconds per video tick. audio_zero: time of audio sample 0 in seconds.
+    cue and intended_samples are per-channel sample counts. Positive means
+    picture after sound for both intended_samples and the returned differences.
+    """
+    pts = tuple(pts)
+    if any(type(n) is not int for n in (cue, rate, contact, intended_samples, *pts)):
+        raise TypeError("Use integer sample indices, sample rate and PTS")
+    if type(tick) not in (int, Fraction) or type(audio_zero) not in (int, Fraction):
+        raise TypeError("Use exact seconds (Fraction or int)")
+    if rate <= 0 or tick <= 0 or cue < 0 or len(pts) < 2:
+        raise ValueError("Check the clocks, cue and shot window")
+    if contact not in pts or any(a >= b for a, b in zip(pts, pts[1:])):
+        raise ValueError("Need increasing display PTS including the marked contact")
+
+    samples = {p: (p * tick - audio_zero) * rate for p in pts}
+    target = cue + intended_samples
+    for t in (cue, target):
+        if not samples[pts[0]] <= t <= samples[pts[-1]]:
+            raise ValueError("Do not extrapolate or reach across a cut")
+    shown = max(p for p in pts if samples[p] <= cue)
+    distance = min(abs(s - target) for s in samples.values())
+    nearest = tuple(p for p, s in samples.items() if abs(s - target) == distance)
+    delta = samples[contact] - cue
+    error = delta - intended_samples
+    return dict(shown_pts=shown, nearest_target_pts=nearest,
+                picture_minus_sound_samples=delta, error_samples=error,
+                error_ms=Fraction(error * 1000, rate))
+
+for mark in (10, 1):
+    r = contact_timing(1552, 48000, Fraction(1, 24), range(11), mark,
+                       intended_samples=0)
+    print(r["shown_pts"], r["nearest_target_pts"], r["error_samples"],
+          round(float(r["error_ms"]), 2))
+```
+
+**去識別實例**　兩版沿用同一來源與聲軌，製片紀錄已逐格確認 24 fps 等距呈現，因此範例可把局部時間軸移到零點，用每格一個刻度表示。其他片段請傳入實際時間戳，尤其是可變幀率素材。
+
+| 接觸標記（相對格） | 起音當下畫格 | 最接近目標的畫格 | 畫面晚於聲音（每聲道樣本） | 相差時間 |
+|---|---|---|---|---|
+| 修正前 10 | 0 | 1 | 18,448 | 384.33 ms |
+| 修正後 1 | 0 | 1 | 448 | 9.33 ms |
+
+原剪輯已局部改動表演並保留原音封包與時序。範例重現兩版接觸標記與同一聲音起點的差值。原有區段播放紀錄曾計入一次音訊丟棄，原因及可聽影響未定。數值只證明標記對時，沒有完整觀影或真人偏好結論。
+
 ## 公平的藝術對照
 
 只比相同剪輯時段；避免顯示模型、成本、是否為新方案，並對齊播放的聲量／畫幅。分開評故事、人物、接觸連續性、影像穩定與聲音。破壞必要因果的技術缺陷即使總分高也不採納。不把工程測試、代理自評或一次播放成功寫成真實觀眾驗證。
